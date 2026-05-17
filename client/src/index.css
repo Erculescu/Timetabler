@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #c5c5c9;
+    --color-secondary: #464CFA;
+    --font-sans: Arial, sans-serif;
+}
+
+@layer base {
+    body {
+        font-family: var(--font-sans);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-weight: bold;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply px-6 py-3 rounded-lg font-bold text-lg transition duration-200 shadow-md hover:shadow-lg focus:outline-none focus:ring-2;
+    }
+
+    .btn-primary {
+        /* Using custom color property directly or utility if generated */
+        background-color: var(--color-secondary);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        @apply bg-blue-700;
+    }
+
+    .btn-secondary {
+        @apply bg-gray-500 text-white hover:bg-gray-600 focus:ring-gray-400;
+    }
+
+    .btn-danger {
+        @apply bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+    }
+
+    .card {
+        @apply bg-white shadow-lg rounded-xl p-6 border border-gray-100;
+    }
+}
